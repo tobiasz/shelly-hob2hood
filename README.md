@@ -17,7 +17,8 @@ presses the right buttons of your hood remote by infrared.
 - **Home Assistant**: the fan level, the light, an on/off switch for the bridge and every hob command as events,
   through the Shelly integration. Home Assistant is optional; the bridge runs on the Shelly alone.
 
-Tested on an Electrolux EIS82441 hob with a Globalo Saredo hood (attic turbine, + / − remote). Other hoods so far
+Tested on an Electrolux EIS82441 hob with a Globalo Saredo hood (attic turbine, + / − remote); following the real
+remote works both through learned code matching (`remote: "ircode"`) and the built-in decoder. Other hoods so far
 only in the simulation tests: reports are welcome.
 
 Not affiliated with Electrolux. Hob²Hood is a trademark of AB Electrolux.
