@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-17)
 
 First version, from the bridge running on the author's hood since 16 December 2026.
 
