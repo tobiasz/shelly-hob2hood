@@ -143,7 +143,7 @@ entities, and the script gets an event entity with these types:
 | `auto_off` | a fan left running was switched off, data `level` |
 
 The integration finds event types by reading only the **first 5120 bytes** of a script
-([documented here](https://www.home-assistant.io/integrations/shelly/#events)). Keep every
+([documented here](https://www.home-assistant.io/integrations/shelly/#event-entities-generation-2)). Keep every
 `Shelly.emitEvent` call in the functions at the top, or the event entity becomes unavailable after the next reload;
 `npm test` checks this.
 
