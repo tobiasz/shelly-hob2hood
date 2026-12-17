@@ -142,7 +142,8 @@ entities, and the script gets an event entity with these types:
 | `remote` | the real remote was pressed, data `button` (`power`, `plus`, `minus`, `light`, `timer`, `level_N`, …) |
 | `auto_off` | a fan left running was switched off, data `level` |
 
-The integration finds event types by reading only the **first 5120 bytes** of a script. Keep every
+The integration finds event types by reading only the **first 5120 bytes** of a script
+([documented here](https://www.home-assistant.io/integrations/shelly/#events)). Keep every
 `Shelly.emitEvent` call in the functions at the top, or the event entity becomes unavailable after the next reload;
 `npm test` checks this.
 
