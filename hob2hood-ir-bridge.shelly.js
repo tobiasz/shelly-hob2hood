@@ -75,7 +75,8 @@ let hood = { level: -1, last: 1, light: false, topSince: 0, touched: 0, timer: 0
 let hob = { fan: -1, light: -1, t: 0 };
 let queue = [];
 let sending = false;
-let ownUntil = 0;                          // IR heard before this time is our own (or HA's) transmission
+let ownUntil = 0;                          // IR (emit or echo) before this time is the script's own transmission
+let echoUntil = 0;                         // IR received before this time is the echo of a press from HA
 let lastRemote = { b: 0, t: 0 };
 let lastSent = { light: { cmd: -1, t: 0 }, fan: { cmd: -1, t: 0 } };
 let saved = "";
@@ -335,7 +336,7 @@ function fromHob(cmd) {
 
 function fromRemote(b) {
   let t = now();
-  if (!b || t < ownUntil) return;
+  if (!b || t < ownUntil || t < echoUntil) return;
   if (b === lastRemote.b && t - lastRemote.t < 400) { lastRemote.t = t; return; }
   lastRemote.b = b;
   lastRemote.t = t;
@@ -361,7 +362,7 @@ Shelly.addEventHandler(function (ev) {
   if (!b) return;
   if (e.event === "emit" && now() >= ownUntil) {
     // A hood button pressed from HA or the Shelly app: count it, and ignore its echo for a moment.
-    ownUntil = now() + 1500;
+    echoUntil = now() + 1500;
     apply(b);
   } else if (e.event === "receive" && CONFIG.remote === "ircode") fromRemote(b);
 });

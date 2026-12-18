@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- Hood buttons pressed from Home Assistant or the Shelly app less than 1.5 s apart all count now. Before, the
+  window that ignores the echo of one press also swallowed the next press, and the level estimate went wrong.
+
 ## 0.1.0 (2026-12-17)
 
 First version, from the bridge running on the author's hood since 16 December 2026.

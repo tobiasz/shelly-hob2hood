@@ -128,6 +128,26 @@ test("a button pressed from HA counts once, its echo is ignored", () => {
   assert.equal(h.hood().level, 3);
 });
 
+test("buttons pressed from HA 1 s apart all count, their echoes are ignored", () => {
+  const h = boot({ kvs: '{"b":0,"o":1}' });
+  h.emittedByHA(201); h.go(100); h.received(201); h.go(900);
+  assert.equal(h.hood().level, 4);
+  h.emittedByHA(202); h.go(100); h.received(202); h.go(900);
+  assert.equal(h.hood().level, 3);
+  h.emittedByHA(202); h.go(100); h.received(202); h.go(900);
+  assert.equal(h.hood().level, 2);
+  assert.equal(h.presses(), "");
+});
+
+test("the emit events of our own presses are not counted again", () => {
+  const h = boot({ kvs: '{"b":0,"o":2}' });
+  h.hobFrame(HOB.fan1);
+  h.emittedByHA(202); h.go(700);
+  h.emittedByHA(201); h.go(5000);
+  assert.equal(h.presses(), "−+");
+  assert.equal(h.hood().level, 2);
+});
+
 test("held remote button (repeats within 400 ms) counts once", () => {
   const h = boot({ kvs: '{"b":0,"o":1}' });
   h.received(201); h.go(100); h.received(201); h.go(100); h.received(201);
