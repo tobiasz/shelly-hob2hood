@@ -111,6 +111,41 @@ test("turbo is applied before counting presses, not only by the 30 s timer", () 
   assert.equal(h.hood().level, 0);
 });
 
+test("hood's own 2 h auto-off while the hob still wants the fan: switched back on, once per hob silence", () => {
+  const h = boot({ kvs: '{"b":0,"o":2}' });
+  h.hobFrame(HOB.fan1);
+  h.go(119 * MIN);
+  assert.equal(h.presses(), "−+");
+  h.go(2 * MIN);
+  assert.equal(h.presses(), "−+−+");
+  assert.equal(h.hood().level, 2);
+  // No hob frame since then: the next auto-off is believed, the hob may have been switched off unheard.
+  h.go(121 * MIN);
+  assert.equal(h.presses(), "−+−+");
+  assert.equal(h.hood().level, 0);
+  assert.deepEqual(h.eventNames(), ["hob_fan_1"]);
+});
+
+test("a hob repeat after the restart allows the next one", () => {
+  const h = boot({ kvs: '{"b":0,"o":2}' });
+  h.hobFrame(HOB.fan1);
+  h.go(121 * MIN);
+  h.hobFrame(HOB.fan1);
+  h.go(121 * MIN);
+  assert.equal(h.presses(), "−+−+−+");
+  assert.equal(h.hood().level, 2);
+});
+
+test("hood's auto-off with the bridge switched off: not switched back on", () => {
+  const h = boot({ kvs: '{"b":0,"o":2}' });
+  h.hobFrame(HOB.fan1);
+  h.go(MIN);
+  h.setEnabled(false);
+  h.go(121 * MIN);
+  assert.equal(h.presses(), "−+");
+  assert.equal(h.hood().level, 0);
+});
+
 test("hob repeats are reported to HA once", () => {
   const h = boot({ kvs: '{"b":0,"o":1}' });
   for (let i = 0; i < 4; i++) { h.hobFrame(HOB.fan1); h.go(1000); }

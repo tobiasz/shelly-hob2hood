@@ -109,7 +109,7 @@ hob off: about 10 minutes later the hob sends "fan off" and the hood stops.
 | `minusAtLowest` | `0` | level after "−" at level 1 (`0` = the fan turns off) |
 | `powerOn` | `0` | level after power when off (`0` = the last level) |
 | `turboMs` | 5 min | the top level drops by one after this (`0` = no turbo) |
-| `hoodAutoOffMs` | 2 h | the hood switches itself off after this without any button (`0` = never) |
+| `hoodAutoOffMs` | 2 h | the hood switches itself off after this without any button (`0` = never); if the hob still wants the fan, the bridge switches it back on, once until the hob is heard again |
 | `timerMs` | 15 min | the remote's timer button switches off after this |
 | `leftOnMs` | 10 min | switch off a fan left running while the hob is off (`0` = never) |
 | `pressGapMs` | 700 ms | time between presses; raise it if the hood misses some |

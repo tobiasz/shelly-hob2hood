@@ -4,6 +4,10 @@
 
 - Hood buttons pressed from Home Assistant or the Shelly app less than 1.5 s apart all count now. Before, the
   window that ignores the echo of one press also swallowed the next press, and the level estimate went wrong.
+- When the hood switches itself off after `hoodAutoOffMs` (2 h without a button) while the hob still wants the fan,
+  the bridge switches it back on. The logs showed it twice in long cooking on fan 1: the hood was off by the
+  estimate for about half an hour, until the hob sent a new command. Only once until the hob is heard again, so a hob switched off unheard does not
+  keep the fan running.
 
 ## 0.1.0 (2026-12-17)
 

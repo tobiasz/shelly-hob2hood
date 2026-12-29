@@ -73,6 +73,7 @@ let HOB_RESET_MS = 30 * 60000;             // after this much hob silence the ne
 
 let hood = { level: -1, last: 1, light: false, topSince: 0, touched: 0, timer: 0, anchor: 0 };
 let hob = { fan: -1, light: -1, t: 0 };
+let revivedAt = 0;                         // when the fan was last switched back on after the hood's auto-off
 let queue = [];
 let sending = false;
 let ownUntil = 0;                          // IR (emit or echo) before this time is the script's own transmission
@@ -370,7 +371,15 @@ Shelly.addEventHandler(function (ev) {
 Timer.set(30000, true, function () {
   let t = now();
   turbo();
-  if (CONFIG.hoodAutoOffMs > 0 && hood.level > 0 && t - hood.touched > CONFIG.hoodAutoOffMs) setLevel(0);
+  if (CONFIG.hoodAutoOffMs > 0 && hood.level > 0 && t - hood.touched > CONFIG.hoodAutoOffMs) {
+    setLevel(0);
+    // The hob still wants the fan: switch it back on. Only once until the hob is heard again, in case the hob was
+    // switched off without us hearing it.
+    if (hob.fan > 0 && hob.fan < CONFIG.map.length && hob.t > revivedAt && enabled()) {
+      revivedAt = t;
+      setFan(CONFIG.map[hob.fan]);
+    }
+  }
   if (CONFIG.timerMs > 0 && hood.timer > 0 && t - hood.timer > CONFIG.timerMs) setLevel(0);
   if (CONFIG.leftOnMs > 0 && hood.level > 0 && queue.length === 0 && hob.fan <= 0 && hob.light !== 1 &&
       t - hood.touched > CONFIG.leftOnMs && t - hob.t > CONFIG.leftOnMs && enabled()) {
