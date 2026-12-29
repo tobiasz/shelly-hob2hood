@@ -1,4 +1,4 @@
-// Hob2Hood IR bridge for the Shelly IR Controller Gen4 · v0.1.0 · MIT · https://github.com/tobiasz/shelly-hob2hood
+// Hob2Hood IR bridge for the Shelly IR Controller Gen4 · v0.1.1 · MIT · https://github.com/tobiasz/shelly-hob2hood
 //
 // Listens to the infrared commands of a hob with Hob²Hood (Electrolux, AEG, Zanussi, ...) and presses the buttons
 // of a cooker hood that only has an infrared remote. Edit CONFIG below; setup steps are in README.md.

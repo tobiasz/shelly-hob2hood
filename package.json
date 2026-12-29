@@ -1,6 +1,6 @@
 {
   "name": "shelly-hob2hood",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Hob2Hood IR bridge for the Shelly IR Controller Gen4: a Hob²Hood hob controls any infrared cooker hood",
   "license": "MIT",

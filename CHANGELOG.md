@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-29)
 
 - Hood buttons pressed from Home Assistant or the Shelly app less than 1.5 s apart all count now. Before, the
   window that ignores the echo of one press also swallowed the next press, and the level estimate went wrong.
